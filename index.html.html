@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Club 2D — Cafetería & Coffee Bar · Viña del Mar</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════
+   ROOT — WHITE PAPER + BLACK INK
+══════════════════════════════════ */
+:root{
+  --paper:#f4f0e8;
+  --paper-d:#ece7db;
+  --ink:#111;
+  --ink-lt:#2a2a2a;
+  --gray:#777;
+  --gray-lt:#bbb;
+  --line:1.8px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+@media(max-width:768px){body{cursor:auto}}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{border:none;background:none;font-family:inherit;cursor:pointer}
+
+/* ── HATCHING TEXTURE ──────────── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  opacity:.03;
+  background-image:
+    repeating-linear-gradient(45deg,var(--ink) 0,var(--ink) 1px,transparent 0,transparent 50%),
+    repeating-linear-gradient(-45deg,var(--ink) 0,var(--ink) 1px,transparent 0,transparent 50%);
+  background-size:14px 14px;
+}
+
+/* ── CURSOR ────────────────────── */
+#cur{position:fixed;width:10px;height:10px;background:var(--ink);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:width .2s,height .2s}
+#fol{position:fixed;width:34px;height:34px;border:var(--line) solid var(--ink);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .09s ease;opacity:.4}
+body:has(a:hover,button:hover) #cur{width:18px;height:18px}
+@media(max-width:768px){#cur,#fol{display:none}}
+
+/* ── NAV ───────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:600;
+  background:rgba(244,240,232,.97);
+  border-bottom:var(--line) solid var(--ink);
+  padding:1rem 3.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:opacity .35s;
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;font-size:1.8rem;
+  letter-spacing:.04em;display:flex;align-items:center;gap:.12em;
+}
+.logo-2{
+  -webkit-text-stroke:var(--line) var(--ink);
+  -webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-family:'Space Mono',monospace;font-size:.55rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gray);
+  transition:color .25s;position:relative;
+}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:var(--line);background:var(--ink);transition:width .3s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  font-family:'Space Mono',monospace;font-size:.55rem;
+  letter-spacing:.14em;text-transform:uppercase;
+  padding:.55rem 1.4rem;border:var(--line) solid var(--ink);
+  color:var(--ink);transition:all .25s;
+}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.ham span{width:22px;height:var(--line);background:var(--ink);display:block;transition:all .3s}
+/* Mobile menu */
+.mm{display:none;position:fixed;inset:0;background:var(--paper);z-index:700;flex-direction:column;align-items:center;justify-content:center;gap:2rem;border:var(--line) solid var(--ink)}
+.mm.on{display:flex}
+.mm a{font-family:'Bebas Neue',sans-serif;font-size:3.8rem;letter-spacing:.06em;color:var(--ink);transition:all .25s}
+.mm a:hover{-webkit-text-stroke:var(--line) var(--ink);-webkit-text-fill-color:transparent}
+.mm-x{position:absolute;top:1.5rem;right:2rem;font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gray-lt)}
+@media(max-width:900px){nav{padding:.9rem 1.4rem}.nav-links,.nav-cta{display:none}.ham{display:flex}}
+
+/* ── HERO ──────────────────────── */
+.hero{
+  min-height:100vh;display:grid;grid-template-columns:52% 48%;
+  border-bottom:var(--line) solid var(--ink);position:relative;overflow:hidden;
+}
+.hero-l{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:9rem 4rem 6rem 5rem;
+  border-right:var(--line) solid var(--ink);
+  position:relative;z-index:2;
+  background:var(--paper);
+}
+/* comic corner brackets */
+.hero-l::before,.hero-l::after{
+  content:'';position:absolute;border:var(--line) solid var(--ink);
+  width:3rem;height:3rem;pointer-events:none;
+}
+.hero-l::before{top:7rem;left:4.5rem;border-bottom:none;border-right:none}
+.hero-l::after{bottom:5.5rem;right:0;border-top:none;border-left:none}
+.hero-eyebrow{
+  font-family:'Space Mono',monospace;font-size:.57rem;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--gray);
+  margin-bottom:1.8rem;display:flex;align-items:center;gap:.8rem;
+  animation:fU .8s .1s both;
+}
+.hero-eyebrow::before{content:'';width:2rem;height:var(--line);background:var(--gray)}
+h1.hero-h{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5.5rem,13vw,11.5rem);
+  line-height:.88;letter-spacing:.01em;
+  margin-bottom:1.6rem;animation:fU .8s .2s both;
+}
+h1.hero-h .ol{
+  display:block;
+  -webkit-text-stroke:var(--line) var(--ink);
+  -webkit-text-fill-color:transparent;
+}
+.hero-desc{
+  font-size:.9rem;line-height:1.9;color:var(--gray);
+  max-width:28rem;margin-bottom:2.8rem;
+  animation:fU .8s .35s both;
+  padding-left:1rem;
+  border-left:var(--line) solid var(--gray-lt);
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fU .8s .5s both}
+.btn-ink{
+  background:var(--ink);color:var(--paper);
+  padding:.85rem 2.2rem;font-family:'Space Mono',monospace;
+  font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
+  display:inline-block;border:var(--line) solid var(--ink);transition:all .25s;
+}
+.btn-ink:hover{background:transparent;color:var(--ink)}
+.btn-out{
+  border:var(--line) solid var(--ink);color:var(--ink);
+  padding:.85rem 2.2rem;font-family:'Space Mono',monospace;
+  font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
+  display:inline-block;transition:all .25s;
+}
+.btn-out:hover{background:var(--ink);color:var(--paper)}
+.hero-stats{
+  display:flex;gap:2.5rem;margin-top:4rem;
+  padding-top:2rem;border-top:var(--line) solid var(--gray-lt);
+  animation:fU .8s .65s both;
+}
+.hs-n{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;display:block;line-height:1;color:var(--ink)}
+.hs-l{font-family:'Space Mono',monospace;font-size:.46rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-lt);margin-top:.2rem;display:block}
+/* Hero right image */
+.hero-r{position:relative;overflow:hidden;background:var(--ink)}
+.hero-img-main{width:100%;height:100%;object-fit:cover;display:block;opacity:.88;transition:opacity 6s}
+.hero-r-bar{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(244,240,232,.92);
+  border-top:var(--line) solid var(--ink);
+  padding:.65rem 1.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.hero-r-bar span{font-family:'Space Mono',monospace;font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-l{padding:7rem 1.5rem 3.5rem;border-right:none;border-bottom:var(--line) solid var(--ink)}
+  .hero-l::before,.hero-l::after{display:none}
+  .hero-r{min-height:55vw;order:-1}
+  .hero-stats{gap:1.5rem}
+}
+
+/* ── TICKER ────────────────────── */
+.ticker{overflow:hidden;background:var(--ink);padding:.8rem 0}
+.t-track{display:flex;width:max-content;animation:tck 25s linear infinite}
+.t-item{
+  font-family:'Bebas Neue',sans-serif;font-size:1.2rem;
+  letter-spacing:.1em;color:var(--paper);
+  white-space:nowrap;padding:0 1.5rem;
+  display:flex;align-items:center;gap:1.5rem;
+}
+.t-item::after{content:'◆';font-size:.6rem;color:rgba(244,240,232,.4)}
+
+/* ── SHARED ────────────────────── */
+section{padding:7rem 5rem;position:relative;z-index:1}
+@media(max-width:900px){section{padding:5rem 1.5rem}}
+.s-lbl{
+  font-family:'Space Mono',monospace;font-size:.55rem;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--gray);
+  display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem;
+}
+.s-lbl::before{content:'';width:1.8rem;height:var(--line);background:var(--gray)}
+.s-lbl.ctr{justify-content:center}
+h2.sh{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,6vw,5.5rem);line-height:.92;
+  letter-spacing:.02em;color:var(--ink);margin-bottom:1.5rem;
+}
+h2.sh .ol{
+  -webkit-text-stroke:var(--line) var(--ink);
+  -webkit-text-fill-color:transparent;
+}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ── NOSOTROS ──────────────────── */
+.nosotros{background:var(--paper);border-bottom:var(--line) solid var(--ink)}
+.nos-g{display:grid;grid-template-columns:1fr 1fr;border:var(--line) solid var(--ink)}
+.nos-img-wrap{border-right:var(--line) solid var(--ink);position:relative;overflow:hidden}
+.nos-panel-tag{
+  position:absolute;top:0;left:0;
+  border-bottom:var(--line) solid var(--ink);border-right:var(--line) solid var(--ink);
+  padding:.35rem .8rem;background:var(--paper);
+  font-family:'Space Mono',monospace;font-size:.44rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gray);z-index:2;
+}
+.nos-img{width:100%;height:100%;min-height:520px;object-fit:cover;display:block;transition:transform .8s ease}
+.nos-img-wrap:hover .nos-img{transform:scale(1.04)}
+.nos-img-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  border-top:var(--line) solid var(--ink);background:rgba(244,240,232,.93);
+  padding:.6rem 1rem;
+  font-family:'Space Mono',monospace;font-size:.46rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--gray);
+}
+.nos-txt{padding:4rem 3.5rem;display:flex;flex-direction:column;justify-content:center;gap:1.5rem}
+.nos-txt p{font-size:.9rem;line-height:2;color:var(--gray)}
+.nos-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.pill{
+  font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.1em;
+  text-transform:uppercase;padding:.35rem .8rem;
+  border:var(--line) solid var(--ink);color:var(--ink);
+  transition:all .25s;
+}
+.pill:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:900px){.nos-g{grid-template-columns:1fr}.nos-img-wrap{border-right:none;border-bottom:var(--line) solid var(--ink)}.nos-img{min-height:60vw}.nos-txt{padding:2.5rem 1.8rem}}
+
+/* ── CARTA (MENÚ) ──────────────── */
+.carta{background:var(--paper-d);border-bottom:var(--line) solid var(--ink)}
+.tabs{
+  display:flex;border:var(--line) solid var(--ink);
+  margin-bottom:3rem;overflow-x:auto;scrollbar-width:none;
+  border-bottom:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tb{
+  font-family:'Space Mono',monospace;font-size:.53rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.9rem 1.4rem;color:var(--gray);background:transparent;
+  border-right:var(--line) solid var(--ink);
+  border-bottom:var(--line) solid var(--ink);
+  transition:all .25s;white-space:nowrap;cursor:pointer;flex-shrink:0;
+}
+.tb:last-child{border-right:none}
+.tb.on{background:var(--ink);color:var(--paper)}
+.tb:hover:not(.on){background:rgba(17,17,17,.07)}
+.mpanel{display:none}
+.mpanel.on{display:block}
+/* category */
+.cat{
+  display:flex;align-items:baseline;gap:1rem;
+  padding:.7rem 0;margin:2.5rem 0 1rem;
+  border-bottom:var(--line) solid var(--ink);
+}
+.cat-n{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.04em;color:var(--ink)}
+.cat-s{font-family:'Space Mono',monospace;font-size:.47rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+/* items */
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--line)}
+.mi{
+  border:var(--line) solid rgba(17,17,17,.15);
+  padding:1.2rem 1.4rem;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:.8rem;background:var(--paper);
+  transition:border-color .2s,background .2s;position:relative;
+}
+.mi::after{
+  content:'';position:absolute;bottom:-1px;right:-1px;
+  width:0;height:0;border-style:solid;
+  border-width:0 0 7px 7px;border-color:transparent transparent rgba(17,17,17,.2) transparent;
+  opacity:0;transition:opacity .2s;
+}
+.mi:hover{border-color:var(--ink);background:rgba(17,17,17,.03)}
+.mi:hover::after{opacity:1}
+.mi-n{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.04em;margin-bottom:.25rem;line-height:1.1}
+.mi-d{font-size:.7rem;line-height:1.6;color:var(--gray)}
+.mi-b{font-family:'Space Mono',monospace;font-size:.42rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(17,17,17,.25);padding:.12rem .4rem;display:inline-block;margin-top:.35rem;color:var(--gray)}
+.mi-p{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.03em;white-space:nowrap;line-height:1}
+.mi-ps{font-family:'Space Mono',monospace;font-size:.4rem;letter-spacing:.07em;text-transform:uppercase;color:var(--gray);display:block;text-align:right;margin-top:.2rem}
+
+/* ── GALERÍA ───────────────────── */
+.galeria{background:var(--paper);border-top:var(--line) solid var(--ink);border-bottom:var(--line) solid var(--ink)}
+.gal-hd{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:2rem;padding-bottom:1.5rem;
+  border-bottom:var(--line) solid rgba(17,17,17,.18);
+  flex-wrap:wrap;gap:1rem;
+}
+.gal-note{font-size:.8rem;color:var(--gray);max-width:22rem;font-style:italic;font-family:'DM Sans',sans-serif}
+/* Comic panel grid */
+.gal-g{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;border:var(--line) solid var(--ink);gap:0}
+.gi{overflow:hidden;position:relative;cursor:pointer;border-bottom:var(--line) solid var(--ink)}
+.gi:nth-child(1){grid-row:span 2;border-right:var(--line) solid var(--ink)}
+.gi:nth-child(2){border-right:var(--line) solid var(--ink)}
+.gi:nth-child(3){}
+.gi:nth-child(4){border-right:var(--line) solid var(--ink);border-bottom:none}
+.gi:nth-child(5){border-right:var(--line) solid var(--ink);border-bottom:none}
+.gi:nth-child(6){border-bottom:none}
+/* Additional rows */
+.gi:nth-child(7){grid-column:span 2;border-top:var(--line) solid var(--ink);border-right:var(--line) solid var(--ink)}
+.gi:nth-child(8){border-top:var(--line) solid var(--ink)}
+.g-img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .8s ease,filter .5s ease;
+}
+.gi:nth-child(1) .g-img{min-height:460px}
+.gi:not(:nth-child(1)) .g-img{aspect-ratio:4/3}
+.gi:hover .g-img{transform:scale(1.04)}
+/* Panel label */
+.g-tag{
+  position:absolute;top:0;left:0;
+  background:var(--paper);border-bottom:var(--line) solid var(--ink);border-right:var(--line) solid var(--ink);
+  padding:.3rem .7rem;
+  font-family:'Space Mono',monospace;font-size:.42rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--gray);z-index:2;
+}
+/* Caption overlay */
+.g-cap{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(244,240,232,.93);border-top:var(--line) solid var(--ink);
+  padding:.6rem 1rem;
+  transform:translateY(100%);transition:transform .35s ease;
+}
+.gi:hover .g-cap{transform:translateY(0)}
+.g-cap-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.05em;display:block;line-height:1.1}
+.g-cap-desc{font-size:.65rem;color:var(--gray);margin-top:.2rem;line-height:1.4}
+@media(max-width:900px){
+  .gal-g{grid-template-columns:repeat(2,1fr)}
+  .gi:nth-child(1){grid-row:span 1;border-right:var(--line) solid var(--ink)}
+  .gi:nth-child(1) .g-img{min-height:auto;aspect-ratio:4/3}
+  .gi:nth-child(7){grid-column:span 1}
+  .gi:nth-child(8){display:none}
+}
+
+/* ── DELIVERY ──────────────────── */
+.delivery{background:var(--ink);border-top:var(--line) solid var(--paper)}
+.del-inner{display:grid;grid-template-columns:1fr 1fr;border:var(--line) solid var(--paper)}
+.del-side{padding:4rem 3.5rem;border-right:var(--line) solid var(--paper)}
+.del-side:last-child{border-right:none}
+.del-label{font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(244,240,232,.4);margin-bottom:.7rem;display:flex;align-items:center;gap:.7rem}
+.del-label::before{content:'';width:1.5rem;height:1px;background:rgba(244,240,232,.4)}
+.del-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--paper);line-height:.92;letter-spacing:.02em;margin-bottom:1.5rem}
+.del-title .ol{-webkit-text-stroke:var(--line) var(--paper);-webkit-text-fill-color:transparent}
+.del-desc{font-size:.87rem;line-height:1.9;color:rgba(244,240,232,.5);margin-bottom:2.5rem}
+.del-apps{display:flex;flex-direction:column;gap:1rem}
+.del-app{
+  display:flex;align-items:center;gap:1.2rem;
+  padding:1.2rem 1.5rem;
+  border:var(--line) solid rgba(244,240,232,.2);
+  transition:border-color .25s,background .25s;
+  cursor:pointer;
+}
+.del-app:hover{border-color:var(--paper);background:rgba(244,240,232,.05)}
+.del-app-icon{font-size:1.6rem;flex-shrink:0}
+.del-app-name{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.05em;color:var(--paper);line-height:1}
+.del-app-sub{font-family:'Space Mono',monospace;font-size:.46rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,240,232,.35);margin-top:.15rem}
+.del-app-arrow{margin-left:auto;font-size:1rem;color:rgba(244,240,232,.3);transition:color .25s,transform .25s}
+.del-app:hover .del-app-arrow{color:var(--paper);transform:translate(4px,-4px)}
+/* Right side: quick info */
+.del-info{padding:4rem 3.5rem;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.del-hrs{display:flex;flex-direction:column;gap:0;border:var(--line) solid rgba(244,240,232,.15)}
+.del-hr{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.65rem 1rem;border-bottom:var(--line) solid rgba(244,240,232,.08);
+}
+.del-hr:last-child{border-bottom:none}
+.del-hr span:first-child{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,240,232,.35)}
+.del-hr span:last-child{font-family:'Space Mono',monospace;font-size:.5rem;color:rgba(244,240,232,.6)}
+.del-note{font-size:.82rem;line-height:1.8;color:rgba(244,240,232,.45);border-left:var(--line) solid rgba(244,240,232,.2);padding-left:1rem}
+@media(max-width:900px){.del-inner{grid-template-columns:1fr}.del-side{border-right:none;border-bottom:var(--line) solid var(--paper)}.del-side:last-child{border-bottom:none}.del-side,.del-info{padding:2.5rem 1.8rem}}
+
+/* ── FRASES ────────────────────── */
+.frases{background:var(--paper-d);border-top:var(--line) solid var(--ink);border-bottom:var(--line) solid var(--ink)}
+.frases-g{display:grid;grid-template-columns:repeat(3,1fr);border:var(--line) solid var(--ink)}
+.frase{padding:3rem 2.5rem;border-right:var(--line) solid var(--ink);position:relative}
+.frase:last-child{border-right:none}
+.frase-q{
+  font-family:'Bebas Neue',sans-serif;font-size:6rem;
+  color:rgba(17,17,17,.06);line-height:1;
+  position:absolute;top:.5rem;left:1.5rem;pointer-events:none;
+}
+.frase-txt{
+  font-family:'DM Sans',sans-serif;font-size:1.1rem;
+  line-height:1.75;color:var(--ink);font-style:italic;
+  font-weight:300;position:relative;z-index:1;margin-bottom:1.5rem;
+}
+.frase-src{
+  font-family:'Space Mono',monospace;font-size:.46rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gray-lt);
+}
+@media(max-width:900px){.frases-g{grid-template-columns:1fr}.frase{border-right:none;border-bottom:var(--line) solid var(--ink)}.frase:last-child{border-bottom:none}}
+
+/* ── TRABAJA CON NOSOTROS ──────── */
+.trabaja{background:var(--paper);border-bottom:var(--line) solid var(--ink)}
+.trab-g{display:grid;grid-template-columns:1fr 1fr;border:var(--line) solid var(--ink)}
+.trab-txt{padding:4rem 3.5rem;border-right:var(--line) solid var(--ink)}
+.trab-txt p{font-size:.88rem;line-height:1.95;color:var(--gray);margin-bottom:1.2rem}
+.trab-perks{display:flex;flex-direction:column;gap:0;margin:2rem 0;border:var(--line) solid rgba(17,17,17,.15)}
+.trab-perk{
+  display:flex;align-items:flex-start;gap:.9rem;
+  padding:1rem 1.2rem;border-bottom:var(--line) solid rgba(17,17,17,.1);
+}
+.trab-perk:last-child{border-bottom:none}
+.trab-perk-ic{font-size:1rem;flex-shrink:0;margin-top:.1rem}
+.trab-perk-txt{font-size:.82rem;line-height:1.5;color:var(--gray)}
+.trab-perk-txt strong{display:block;font-weight:500;color:var(--ink);font-size:.78rem;margin-bottom:.1rem;font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.06em;text-transform:uppercase}
+/* form */
+.trab-form{padding:4rem 3.5rem}
+.trab-form-t{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.04em;margin-bottom:.3rem}
+.trab-form-s{font-size:.75rem;color:var(--gray);margin-bottom:2rem}
+.fg{margin-bottom:1.2rem}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.fl{display:block;font-family:'Space Mono',monospace;font-size:.46rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);margin-bottom:.45rem}
+.fc{
+  width:100%;background:transparent;
+  border:none;border-bottom:var(--line) solid rgba(17,17,17,.2);
+  color:var(--ink);padding:.75rem 0;
+  font-family:'DM Sans',sans-serif;font-size:.86rem;font-weight:300;
+  outline:none;transition:border-color .25s;-webkit-appearance:none;
+}
+.fc:focus{border-bottom-color:var(--ink)}
+.fc option{background:var(--paper);color:var(--ink)}
+.fc-s{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23111'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .3rem center}
+textarea.fc{resize:vertical;min-height:90px;font-family:'DM Sans',sans-serif}
+.btn-sub-ink{
+  width:100%;background:var(--ink);color:var(--paper);
+  padding:.9rem;font-family:'Space Mono',monospace;
+  font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;
+  border:var(--line) solid var(--ink);cursor:pointer;
+  margin-top:1.5rem;transition:all .25s;
+}
+.btn-sub-ink:hover{background:transparent;color:var(--ink)}
+@media(max-width:900px){.trab-g{grid-template-columns:1fr}.trab-txt{border-right:none;border-bottom:var(--line) solid var(--ink);padding:2.5rem 1.8rem}.trab-form{padding:2.5rem 1.8rem}.fg2{grid-template-columns:1fr}}
+
+/* ── UBICACIÓN ─────────────────── */
+.ubicacion{background:var(--paper-d);border-bottom:var(--line) solid var(--ink)}
+.ub-g{display:grid;grid-template-columns:1fr 2fr;border:var(--line) solid var(--ink)}
+.ub-info{padding:3.5rem;border-right:var(--line) solid var(--ink);display:flex;flex-direction:column;gap:2.5rem;justify-content:space-between}
+.ub-logo{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.05em}
+.ub-logo-ol{-webkit-text-stroke:var(--line) var(--ink);-webkit-text-fill-color:transparent}
+.ub-address{font-size:.9rem;line-height:1.8;color:var(--gray);padding-left:1rem;border-left:var(--line) solid var(--gray-lt)}
+.ub-hrs{display:flex;flex-direction:column;gap:0;border:var(--line) solid rgba(17,17,17,.18)}
+.ub-hr{display:flex;justify-content:space-between;align-items:center;padding:.6rem .9rem;border-bottom:var(--line) solid rgba(17,17,17,.1)}
+.ub-hr:last-child{border-bottom:none}
+.ub-hr span:first-child{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
+.ub-hr span:last-child{font-family:'Space Mono',monospace;font-size:.5rem;color:var(--ink)}
+.ub-contact{display:flex;flex-direction:column;gap:.6rem}
+.ub-contact-item{display:flex;align-items:center;gap:.7rem;font-size:.83rem;color:var(--gray)}
+.ub-contact-item span:first-child{font-size:.9rem}
+.ub-map{min-height:400px;filter:grayscale(1) contrast(1.05)}
+.ub-map iframe{width:100%;height:100%;border:0;min-height:400px;display:block}
+@media(max-width:900px){.ub-g{grid-template-columns:1fr}.ub-info{border-right:none;border-bottom:var(--line) solid var(--ink);padding:2.5rem 1.5rem}.ub-map{min-height:260px}.ub-map iframe{min-height:260px}}
+
+/* ── CONTACTO ──────────────────── */
+.contacto{background:var(--paper);border-bottom:var(--line) solid var(--ink)}
+.con-g{display:grid;grid-template-columns:1fr 1fr;border:var(--line) solid var(--ink)}
+.con-l{padding:4rem 3.5rem;border-right:var(--line) solid var(--ink)}
+.con-l>p{font-size:.87rem;line-height:1.9;color:var(--gray);margin-bottom:2rem}
+.con-rows{display:flex;flex-direction:column;border:var(--line) solid rgba(17,17,17,.15);margin-bottom:2rem}
+.con-row{display:flex;align-items:flex-start;gap:.9rem;padding:1rem 1.2rem;border-bottom:var(--line) solid rgba(17,17,17,.1);transition:background .2s}
+.con-row:last-child{border-bottom:none}
+.con-row:hover{background:rgba(17,17,17,.03)}
+.con-row-ic{font-size:.95rem;flex-shrink:0;margin-top:.1rem}
+.con-row-lb{font-family:'Space Mono',monospace;font-size:.44rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:.15rem}
+.con-row-vl{font-size:.82rem;line-height:1.5;color:var(--ink)}
+.con-socials{display:flex;gap:.6rem;flex-wrap:wrap}
+.sb{padding:.6rem 1.1rem;font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;border:var(--line) solid rgba(17,17,17,.3);color:var(--gray);transition:all .25s}
+.sb:hover{border-color:var(--ink);color:var(--ink)}
+.con-r{padding:4rem 3.5rem}
+.con-form-t{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;margin-bottom:.3rem}
+.con-form-s{font-size:.74rem;color:var(--gray);margin-bottom:2rem}
+@media(max-width:900px){.con-g{grid-template-columns:1fr}.con-l{border-right:none;border-bottom:var(--line) solid var(--ink);padding:2.5rem 1.5rem}.con-r{padding:2.5rem 1.5rem}}
+
+/* ── FOOTER ────────────────────── */
+footer{
+  background:var(--ink);padding:2.8rem 5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1.5rem;
+}
+.f-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.05em;color:var(--paper)}
+.f-logo-ol{-webkit-text-stroke:var(--line) var(--paper);-webkit-text-fill-color:transparent}
+.f-links{display:flex;gap:1.8rem;list-style:none;flex-wrap:wrap}
+.f-links a{font-family:'Space Mono',monospace;font-size:.47rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,240,232,.3);transition:color .25s}
+.f-links a:hover{color:var(--paper)}
+.f-copy{font-family:'Space Mono',monospace;font-size:.44rem;letter-spacing:.09em;text-transform:uppercase;color:rgba(244,240,232,.18)}
+@media(max-width:900px){footer{padding:2rem 1.5rem;flex-direction:column;text-align:center}}
+
+/* DEMO BADGE */
+.demo-badge{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--paper);color:var(--ink);font-family:'Space Mono',monospace;font-size:.46rem;letter-spacing:.12em;text-transform:uppercase;padding:.5rem .9rem;z-index:9995;border:var(--line) solid var(--ink)}
+
+/* ── KEYFRAMES ─────────────────── */
+@keyframes fU{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes tck{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="fol"></div>
+<div class="demo-badge">★ Demo Propuesta</div>
+
+<!-- Mobile menu -->
+<div class="mm" id="mm">
+  <button class="mm-x" id="mmx">✕</button>
+  <a href="#nosotros" onclick="cm()">Nosotros</a>
+  <a href="#carta" onclick="cm()">Carta</a>
+  <a href="#galeria" onclick="cm()">Galería</a>
+  <a href="#delivery" onclick="cm()">Delivery</a>
+  <a href="#trabaja" onclick="cm()">Trabaja</a>
+  <a href="#contacto" onclick="cm()">Contacto</a>
+</div>
+
+<!-- NAV -->
+<nav id="nb">
+  <div class="nav-logo">Club&nbsp;<span class="logo-2">2D</span></div>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#carta">Carta</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#trabaja">Trabaja</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Reservar Mesa</a>
+  <div class="ham" id="hm"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ══ HERO ══════════════════════ -->
+<section class="hero" id="inicio">
+  <div class="hero-l">
+    <div class="hero-eyebrow">Cafetería · Coffee Bar · Viña del Mar</div>
+    <h1 class="hero-h">
+      Club<br>
+      <span class="ol">2D</span>
+    </h1>
+    <p class="hero-desc">Un espacio salido de una viñeta de cómic. Murales dibujados a mano, lattes de colores imposibles y gastronomía de autor — todo frente al Casino de Viña del Mar.</p>
+    <div class="hero-btns">
+      <a href="#carta" class="btn-ink">Ver la Carta</a>
+      <a href="#galeria" class="btn-out">Ver el Espacio</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="hs-n">24K</span><span class="hs-l">Seguidores</span></div>
+      <div><span class="hs-n">★4.6</span><span class="hs-l">Google</span></div>
+      <div><span class="hs-n">7</span><span class="hs-l">Días abierto</span></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <img class="hero-img-main" src="img6.jpg" alt="Interior Club 2D — murales y ambiente">
+    <div class="hero-r-bar">
+      <span>San Martín 208 · Frente al Casino · Viña del Mar</span>
+      <span>@club_2d · 24K</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="t-track">
+    <span class="t-item">Blue Latte</span><span class="t-item">Purple Latte</span>
+    <span class="t-item">Capuccino Pink</span><span class="t-item">Golden Latte</span>
+    <span class="t-item">Viaje Mágico</span><span class="t-item">Fiesta Marina</span>
+    <span class="t-item">Cócteles De Autor</span><span class="t-item">Pet Friendly</span>
+    <span class="t-item">Wafflees</span><span class="t-item">Burgers Americanas</span>
+    <span class="t-item">Blue Latte</span><span class="t-item">Purple Latte</span>
+    <span class="t-item">Capuccino Pink</span><span class="t-item">Golden Latte</span>
+    <span class="t-item">Viaje Mágico</span><span class="t-item">Fiesta Marina</span>
+    <span class="t-item">Cócteles De Autor</span><span class="t-item">Pet Friendly</span>
+    <span class="t-item">Wafflees</span><span class="t-item">Burgers Americanas</span>
+  </div>
+</div>
+
+<!-- ══ NOSOTROS ══════════════════ -->
+<section class="nosotros" id="nosotros">
+  <div class="s-lbl rv">Nuestra Historia</div>
+  <h2 class="sh rv d1">Un café <span class="ol">dibujado</span><br>a mano</h2>
+  <div class="nos-g" style="margin-top:2.5rem">
+    <div class="nos-img-wrap rv">
+      <div class="nos-panel-tag">Panel 01 — El Espacio</div>
+      <img class="nos-img" src="img6.jpg" alt="Interior Club 2D con murales de la Torre Eiffel y arcos dibujados en blanco y negro">
+      <div class="nos-img-caption">Interior · Murales dibujados a mano · Viña del Mar</div>
+    </div>
+    <div class="nos-txt">
+      <div>
+        <p class="rv d1">Club 2D nació de una idea simple y audaz: ¿qué pasaría si el café existiera dentro de un cómic? Aquí las paredes están cubiertas de murales en blanco y negro — arcos parisinos, la Torre Eiffel, personajes ilustrados — como si el espacio entero hubiera sido dibujado por un artista.</p>
+        <p class="rv d2">No somos solo un café. Somos un universo de dos dimensiones donde los lattes explotan en azul, violeta y rosa, los wafflees llegan con frutas de verdad y los cócteles de autor cambian de color en tu copa. Ubicados frente al Casino de Viña del Mar, somos el lugar que no se parece a ningún otro en Chile.</p>
+        <p class="rv d2">Pet friendly, opciones veggie y una carta que sorprende a cada visita — porque en el Club 2D, cada momento merece ser un buen panel.</p>
+      </div>
+      <div class="nos-pills rv d3">
+        <span class="pill">Pet Friendly</span>
+        <span class="pill">Lattes de Color</span>
+        <span class="pill">Veggie Options</span>
+        <span class="pill">Delivery</span>
+        <span class="pill">Cócteles De Autor</span>
+        <span class="pill">Viña del Mar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CARTA ══════════════════════ -->
+<section class="carta" id="carta">
+  <div class="s-lbl rv">Carta Completa</div>
+  <h2 class="sh rv d1">Menú <span class="ol">Club 2D</span></h2>
+
+  <div class="tabs rv d2">
+    <button class="tb on" onclick="tab('comer',this)">Para Comer</button>
+    <button class="tb" onclick="tab('cafes',this)">Cafés & Lattes</button>
+    <button class="tb" onclick="tab('cocteles',this)">Cócteles</button>
+    <button class="tb" onclick="tab('bebidas',this)">Cervezas & Bebidas</button>
+    <button class="tb" onclick="tab('postres',this)">Postres</button>
+  </div>
+
+  <!-- PARA COMER -->
+  <div class="mpanel on" id="comer">
+    <div class="cat"><span class="cat-n">Entrantes</span><span class="cat-s">Para partir</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Ceviche Chileno</div><div class="mi-d">Ceviche al estilo de caletas chilenas predominando sabores cítricos</div></div><div><div class="mi-p">$11.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Ensalada César</div><div class="mi-d">Pollo a la plancha, lechuga, crutones, cherrys, parmesano y aderezo césar</div></div><div><div class="mi-p">$9.500</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Trilogía de Empanadas</div><div class="mi-d">Trío de empanadas fritas de queso ciboulette, camarón queso y queso ricota espinaca</div></div><div><div class="mi-p">$8.500</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Tablas para Compartir</span><span class="cat-s">Para el grupo</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Fiesta Familiar</div><div class="mi-d">Crujientes alitas de pollo, papas fritas estilo belga y aros de cebolla. Salsas BBQ, verde y chutney de piña</div></div><div><div class="mi-p">$15.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Fiesta Marina</div><div class="mi-d">Machas a la parmesana, ostiones, calugas de pescado, camarones, anillos de calamar y papas fritas</div></div><div><div class="mi-p">$22.500</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Empanaditas Viajeras</div><div class="mi-d">Decena de empanadas al horno: pino, queso pollo, queso mechada, napolitana y camarón</div></div><div><div class="mi-p">$13.500</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Fondos del Club</span><span class="cat-s">Plato principal</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Lomo a lo Pobre</div><div class="mi-d">Lomo liso acompañado de papas fritas estilo belga, cebolla caramelizada y huevo</div></div><div><div class="mi-p">$13.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Reineta</div><div class="mi-d">Reineta acompañada de guarnición del día y salsa de champiñones salteados</div></div><div><div class="mi-p">$12.700</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Sorrentinos Relleno</div><div class="mi-d">Círculos de pasta rellena servida con cremosa bechamel y pesto aromático</div></div><div><div class="mi-p">$9.900</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Papas Fritas</span><span class="cat-s">Acompañamientos</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Chorrillana del Club</div><div class="mi-d">Carne, cebolla caramelizada, chorizo, huevo estrellado y ciboulette</div></div><div><div class="mi-p">$12.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Chorrillana Vegeta</div><div class="mi-d">Champiñones, cebolla morada, pimentones salteados más queso vegano y palta</div><div class="mi-b">Veggie</div></div><div><div class="mi-p">$11.500</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Cheddar Bacon Beef</div><div class="mi-d">Trozos de carne, tocino tostado (bacon) y salsa cheddar</div></div><div><div class="mi-p">$11.900</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Papitas Normales</div><div class="mi-b">Veggie</div></div><div><div class="mi-p">$7.500</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Burgers Americanas</span><span class="cat-s">Incluye papas fritas</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Simple Cheddar</div><div class="mi-d">Burger de res, queso cheddar y kétchup</div></div><div><div class="mi-p">$7.500</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Hollywoodense</div><div class="mi-d">Burger de res, doble queso cheddar, aros de cebolla, bacon, salsa BBQ y chick fil</div></div><div><div class="mi-p">$9.900</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">American Classic</div><div class="mi-d">Burger de res, doble cheddar, lechuga lolo, cebolla morada, tomate, pepinillos, kétchup y mayonesa</div></div><div><div class="mi-p">$9.500</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Viña del Mar</div><div class="mi-d">Burger de res, camarones ecuatorianos, mozzarella, rúcula, cebolla encurtida y salsa verde</div></div><div><div class="mi-p">$10.900</div></div></div>
+      <div class="mi rv d4"><div><div class="mi-n">La Ñuñoina</div><div class="mi-d">Hamburguesa vegana, queso, palta, zanahoria encurtida, lechuga y salsa de ajo</div><div class="mi-b">Veggie</div></div><div><div class="mi-p">$8.900</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Sándwich Clásicos</span><span class="cat-s">Ave · Lomito · Churrasco · Mechada +$1.500 · +Papas $1.900</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Ave Palta</div></div><div><div class="mi-p">$6.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Italiano</div></div><div><div class="mi-p">$7.500</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Barros Luco</div></div><div><div class="mi-p">$7.500</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Chacarero</div></div><div><div class="mi-p">$7.500</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Crêpe Salado & Croissant</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Caprese</div><div class="mi-d">Salsa pesto de albahaca, tomate cherry y queso mozzarella con queso crema</div><div class="mi-b">Veggie</div></div><div><div class="mi-p">$8.500</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Black & White</div><div class="mi-d">Tiras de pollo, queso, cebolla caramelizada en salsa Bechamel con nueces</div></div><div><div class="mi-p">$8.900</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Salmón Royale</div><div class="mi-d">Croissant relleno de salmón ahumado, queso cremoso con alcaparras y rúcula fresca</div></div><div><div class="mi-p">$9.500</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Mechada Luco</div><div class="mi-d">Croissant relleno de mozzarella derretido con carne mechada de la casa</div></div><div><div class="mi-p">$8.900</div></div></div>
+    </div>
+  </div>
+
+  <!-- CAFÉS -->
+  <div class="mpanel" id="cafes">
+    <div class="cat"><span class="cat-n">Café Especialidad</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Espresso</div></div><div><div class="mi-p">$2.500</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Americano</div></div><div><div class="mi-p">$2.900</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Capuccino</div></div><div><div class="mi-p">$3.500</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Vienes o Submarino</div></div><div><div class="mi-p">$3.900</div></div></div>
+      <div class="mi rv"><div><div class="mi-n">Café 2D</div><div class="mi-d">Café, leche texturizada, chocolate blanco y syrup de vodka negro</div></div><div><div class="mi-p">$4.500</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Cortado | Lattes</div></div><div><div class="mi-p">$3.500</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Affogato Italiano</div><div class="mi-d">Con helado de vainilla</div></div><div><div class="mi-p">$4.500</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Moka</div></div><div><div class="mi-p">$4.000</div></div></div>
+      <div class="mi rv"><div><div class="mi-n">Chocolate Tradicional</div></div><div><div class="mi-p">$4.700</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Té · Infusión · Hierbas</div></div><div><div class="mi-p">$2.900</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Capuchinos de Autor</span><span class="cat-s">Los lattes de colores que nos definen</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Golden Latte</div><div class="mi-d">Base de cúrcuma con cardamomo, jengibre, canela, clavo de olor y azúcar</div></div><div><div class="mi-p">$4.300</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Purple Latte</div><div class="mi-d">Infusión de maíz morado endulzado con syrup de vainilla y mora</div></div><div><div class="mi-p">$4.900</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Matcha Latte</div><div class="mi-d">Té matcha endulzado en syrup de vainilla</div></div><div><div class="mi-p">$4.500</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Blue Latte</div><div class="mi-d">Ficocianina de espirulina azul, jengibre y endulzante de coco — el más icónico</div></div><div><div class="mi-p">$5.000</div></div></div>
+      <div class="mi rv"><div><div class="mi-n">Nute Llatte</div><div class="mi-d">Café, syrup de avellanas, nutella y cacao amargo espolvoreado</div></div><div><div class="mi-p">$5.000</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Capuccino Pink</div><div class="mi-d">Armonía entre café, syrup de canela y betarraga deshidratada</div></div><div><div class="mi-p">$4.800</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Capuccino Black</div><div class="mi-d">Carbón activado desintoxicante, café y syrup de la casa</div></div><div><div class="mi-p">$4.800</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Té & Infusiones Especiales</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Rosato Caliente</div><div class="mi-d">Té de Flor de Jamaica con syrup de canela, naranja e Hibisco glaseado</div></div><div><div class="mi-p">$3.400</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Viaje Mágico</div><div class="mi-d">Cambia de color — Lemongrass, Melisa, Flor de Guisante de Mariposa Azul, Hibisco y Lavanda</div></div><div><div class="mi-p">$3.900</div></div></div>
+    </div>
+  </div>
+
+  <!-- CÓCTELES -->
+  <div class="mpanel" id="cocteles">
+    <div class="cat"><span class="cat-n">Cócteles</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Aperol | Ramazzotti</div></div><div><div class="mi-p">$6.500</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Negroni</div></div><div><div class="mi-p">$6.500</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Mojito Cubano</div></div><div><div class="mi-p">$5.900</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Mojito Frutal</div></div><div><div class="mi-p">$6.800</div></div></div>
+      <div class="mi rv"><div><div class="mi-n">Mojito Jagger</div></div><div><div class="mi-p">$7.000</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Caipiriña</div></div><div><div class="mi-p">$6.000</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Caipiroska</div></div><div><div class="mi-p">$5.500</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Sour</div></div><div><div class="mi-p">$4.500</div></div></div>
+      <div class="mi rv"><div><div class="mi-n">Sour Catedral</div></div><div><div class="mi-p">$5.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Tropical Gin</div></div><div><div class="mi-p">$8.500</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Gin Tonic</div></div><div><div class="mi-p">$6.500</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Sangria</div></div><div><div class="mi-p">$5.500</div></div></div>
+      <div class="mi rv"><div><div class="mi-n">Moscow Mule</div></div><div><div class="mi-p">$6.500</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Del Elqui Mule</div></div><div><div class="mi-p">$6.500</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Cócteles de Autor</span><span class="cat-s">Creaciones exclusivas de Club 2D</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Aire Puro</div><div class="mi-d">Pisco maderado 40° con eucaliptus, miel, limón, jengibre, sellado con cerveza de jengibre</div></div><div><div class="mi-p">$8.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Flores en Ginebra</div><div class="mi-d">Gin, té de jamaica, syrup de frambuesa, flor de hibisco, arándanos, tónica y romero</div></div><div><div class="mi-p">$8.500</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Atardecer Ambar</div><div class="mi-d">Tequila y triple sec frozzen de mango con maracuyá, naranja y granadina en vaso escarchado con sal y merkén</div></div><div><div class="mi-p">$6.500</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Espumado de Piña & Ruda</div><div class="mi-d">Macerado de pisco 35° con toques de limón, ruda y piña espumada</div></div><div><div class="mi-p">$7.900</div></div></div>
+      <div class="mi rv"><div><div class="mi-n">Dorado Acanelado</div><div class="mi-d">Whisky, licor de manzana, Jägermeister, sirope de canela, limón y ginger ale</div></div><div><div class="mi-p">$9.500</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Coffee Cócteles</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Expresso Martini</div><div class="mi-d">Licor de café Kalua, vodka y ristretto de café</div></div><div><div class="mi-p">$6.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Café Irlandes 2.0</div><div class="mi-d">Café con whisky frío, hielo y espuma de leche</div></div><div><div class="mi-p">$6.500</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Expresso Gin Tonic</div><div class="mi-d">Licor de café Kalua, vodka y ristretto de café</div></div><div><div class="mi-p">$7.500</div></div></div>
+    </div>
+  </div>
+
+  <!-- BEBIDAS -->
+  <div class="mpanel" id="bebidas">
+    <div class="cat"><span class="cat-n">Cerveza 500cc</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Royal 5,0°</div></div><div><div class="mi-p">$5.000</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Heineken 5,0°</div></div><div><div class="mi-p">$5.000</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Torobayo 5,0°</div><div class="mi-d">Artesanal</div></div><div><div class="mi-p">$5.900</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Calafate 5,0°</div><div class="mi-d">Artesanal</div></div><div><div class="mi-p">$5.900</div></div></div>
+      <div class="mi rv d4"><div><div class="mi-n">Artesanales 5,0°</div><div class="mi-d">Selección del día</div></div><div><div class="mi-p">$5.900</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Destilados</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Mistral 35°</div></div><div><div class="mi-p">$5.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Alto 40°</div></div><div><div class="mi-p">$6.300</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">JW Rojo</div></div><div><div class="mi-p">$6.500</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Jack Daniels N°7</div></div><div><div class="mi-p">$8.000</div></div></div>
+      <div class="mi rv d4"><div><div class="mi-n">Ron | Vodka</div></div><div><div class="mi-p">$6.000</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Limonadas</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Clásica</div></div><div><div class="mi-p">$3.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Menta Jengibre</div></div><div><div class="mi-p">$4.500</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Fruta Cítrica</div><div class="mi-d">Con frutas a elección</div></div><div><div class="mi-p">$4.500</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">0% Alcohol — Mocktails</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Expresso Tonic</div><div class="mi-d">Expresso, toques de pomelo y bebida tónica</div></div><div><div class="mi-p">$5.000</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Passion Fresh</div><div class="mi-d">Mango maracuyá, toques de naranja y granadina</div></div><div><div class="mi-p">$4.900</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Coco Nut</div><div class="mi-d">Piña o Mango, crema de leche y bebida de coco</div></div><div><div class="mi-p">$4.700</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Jugo Natural</div><div class="mi-d">Frutilla · Arándano · Frambuesa · Mango · Maracuyá · Chirimoya · Piña · Estación</div></div><div><div class="mi-p">$4.000</div></div></div>
+    </div>
+  </div>
+
+  <!-- POSTRES -->
+  <div class="mpanel" id="postres">
+    <div class="cat"><span class="cat-n">Wafflees Dulces</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Nutella Wafflee</div><div class="mi-d">Nutella, frutilla, plátano, almendras, crema de chantilly y bola de helado</div></div><div><div class="mi-p">$8.700</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Trencito al Sur</div><div class="mi-d">Chocolate Trencito, plátano, malvavisco, salsa de chocolate y bola de helado</div></div><div><div class="mi-p">$7.900</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Panqueques & Crêpes</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">American Pancakes</div><div class="mi-d">Cuatro pancakes, sirope de maple, plátano, arándano y nuez picada</div></div><div><div class="mi-p">$6.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Crepê Piel Canela</div><div class="mi-d">Miel multifloral, manzana flambeada en coñac, nueces y canela + helado</div></div><div><div class="mi-p">$7.900</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Crepê Nutella</div><div class="mi-d">Nutella, frutilla, plátano, chips chocolate y crema chantilly + helado</div></div><div><div class="mi-p">$8.900</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Crepê Manjar de Dioses</div><div class="mi-d">Manjar, plátano y láminas de coco, crema chantilly + helado</div></div><div><div class="mi-p">$8.500</div></div></div>
+      <div class="mi rv"><div><div class="mi-n">Tostadas Francesas en Canela</div><div class="mi-d">Remojadas en leche, crema, vainilla y coñac. Selladas al sartén con syrup de canela</div></div><div><div class="mi-p">$7.900</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Milkshakes & Frapuccinos</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Oreo Vainilla</div></div><div><div class="mi-p">$6.800</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Piña Coco</div></div><div><div class="mi-p">$6.900</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Vainilla Caramel</div></div><div><div class="mi-p">$5.500</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Triple Berries</div></div><div><div class="mi-p">$6.900</div></div></div>
+      <div class="mi rv d4"><div><div class="mi-n">Nutella Split</div></div><div><div class="mi-p">$6.900</div></div></div>
+      <div class="mi rv d5"><div><div class="mi-n">Café Helado</div></div><div><div class="mi-p">$6.500</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Helados</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Banana Split</div><div class="mi-d">3 sabores</div></div><div><div class="mi-p">$6.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Copa Individual</div><div class="mi-d">1 sabor</div></div><div><div class="mi-p">$3.900</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Copa Familiar</div><div class="mi-d">3 sabores</div></div><div><div class="mi-p">$5.900</div></div></div>
+    </div>
+
+    <div class="cat"><span class="cat-n">Pastelería</span></div>
+    <div class="mlist">
+      <div class="mi rv"><div><div class="mi-n">Tortas</div></div><div><div class="mi-p">$4.900</div></div></div>
+      <div class="mi rv d1"><div><div class="mi-n">Galletas 2D</div></div><div><div class="mi-p">$2.900</div></div></div>
+      <div class="mi rv d2"><div><div class="mi-n">Cookies New York</div></div><div><div class="mi-p">$3.800</div></div></div>
+      <div class="mi rv d3"><div><div class="mi-n">Pie de Limón</div></div><div><div class="mi-p">$3.700</div></div></div>
+      <div class="mi rv d4"><div><div class="mi-n">Cheesecakes</div></div><div><div class="mi-p">$3.900</div></div></div>
+      <div class="mi rv d5"><div><div class="mi-n">Muffins</div></div><div><div class="mi-p">$2.700</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALERÍA ════════════════════ -->
+<section class="galeria" id="galeria">
+  <div class="gal-hd">
+    <div>
+      <div class="s-lbl rv">Nuestro Mundo</div>
+      <h2 class="sh rv d1">Galería <span class="ol">2D</span></h2>
+    </div>
+    <p class="gal-note rv d2">Pasa el cursor sobre cada panel para conocer la historia detrás de la imagen.</p>
+  </div>
+  <div class="gal-g">
+    <!-- Panel grande: interior -->
+    <div class="gi rv">
+      <div class="g-tag">Panel 01 — El Espacio</div>
+      <img class="g-img" src="img6.jpg" alt="Interior Club 2D">
+      <div class="g-cap">
+        <span class="g-cap-title">El Espacio — Nuestro Mundo</span>
+        <p class="g-cap-desc">Murales dibujados a mano que recrean el París clásico. Chandelier, mesas en blanco y negro, y columnas ilustradas que hacen de cada mesa un escenario único.</p>
+      </div>
+    </div>
+    <!-- Blue Latte -->
+    <div class="gi rv d1">
+      <div class="g-tag">Panel 02 — El Blue Latte</div>
+      <img class="g-img" src="img2.jpg" alt="Blue Latte en taza negra sobre fondo blanco y negro dividido">
+      <div class="g-cap">
+        <span class="g-cap-title">Blue Latte — Ficocianina de espirulina</span>
+        <p class="g-cap-desc">El latte que nos define. Azul imposible, con arte latte dibujado en la espuma. Una obra de arte que además es deliciosa.</p>
+      </div>
+    </div>
+    <!-- Mural logo -->
+    <div class="gi rv d2">
+      <div class="g-tag">Panel 03 — El Mural</div>
+      <img class="g-img" src="img3.jpg" alt="Mural del logo Club 2D dibujado en piedra estilo cómic">
+      <div class="g-cap">
+        <span class="g-cap-title">El Logo — Dibujado en la pared</span>
+        <p class="g-cap-desc">Nuestro logo esculpido en muro de piedra ilustrada. El arte que nos identifica, pintado directamente en la arquitectura del espacio.</p>
+      </div>
+    </div>
+    <!-- Personaje -->
+    <div class="gi rv d1">
+      <div class="g-tag">Panel 04 — El Personaje</div>
+      <img class="g-img" src="img4.jpg" alt="Personaje del caballero con monóculo y mostacho en silueta negra sobre pared blanca dibujada">
+      <div class="g-cap">
+        <span class="g-cap-title">El Caballero — Mascota del Club</span>
+        <p class="g-cap-desc">El personaje que nos representa: elegante, excéntrico y de otra dimensión. Un caballero del siglo pasado que vive dibujado en nuestras paredes.</p>
+      </div>
+    </div>
+    <!-- Wafflee -->
+    <div class="gi rv d2">
+      <div class="g-tag">Panel 05 — La Comida</div>
+      <img class="g-img" src="img5.jpg" alt="Wafflee artesanal con fresas, arándanos y capuccino en taza negra">
+      <div class="g-cap">
+        <span class="g-cap-title">Wafflee & Café — El Momento Perfecto</span>
+        <p class="g-cap-desc">Wafflee artesanal con fresas frescas, arándanos y bola de helado, acompañado del capuccino en nuestra taza negra de autor.</p>
+      </div>
+    </div>
+    <!-- Fiona -->
+    <div class="gi rv d3">
+      <div class="g-tag">Panel 06 — Pet Friendly</div>
+      <img class="g-img" src="img1.jpg" alt="Fiona la gata del Club 2D sentada sobre una silla pintada al estilo cómic, con fondo de murales en blanco y negro">
+      <div class="g-cap">
+        <span class="g-cap-title">Fiona — La Anfitriona del Club</span>
+        <p class="g-cap-desc">Fiona es parte de la familia 2D. Pet friendly de verdad — hasta nuestra gata se mimetiza con los murales. Trae a tu mascota, aquí son bienvenidos.</p>
+      </div>
+    </div>
+    <!-- Extra: Unsplash que match estética -->
+    <div class="gi rv d1">
+      <div class="g-tag">Panel 07 — El Arte</div>
+      <img class="g-img" src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=900&auto=format&fit=crop&q=80" alt="Arte de café latte art en taza negra" style="filter:grayscale(1) contrast(1.1) brightness(.8)">
+      <div class="g-cap">
+        <span class="g-cap-title">Latte Art — Café de Especialidad</span>
+        <p class="g-cap-desc">Nuestros baristas trabajan cada taza con precisión y cuidado. Desde el espresso clásico hasta los capuchinos de autor, el café es nuestra obsesión.</p>
+      </div>
+    </div>
+    <div class="gi rv d2">
+      <div class="g-tag">Panel 08 — La Noche</div>
+      <img class="g-img" src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=700&auto=format&fit=crop&q=80" alt="Cócteles en barra de noche" style="filter:grayscale(1) contrast(1.15) brightness(.7)">
+      <div class="g-cap">
+        <span class="g-cap-title">Noches en el Club — Cócteles de Autor</span>
+        <p class="g-cap-desc">Cuando cae la noche, el Club 2D se transforma. Cócteles que cambian de color, barras iluminadas y el ambiente que solo existe entre estos murales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FRASES ══════════════════════ -->
+<section class="frases">
+  <div class="frases-g">
+    <div class="frase rv">
+      <div class="frase-q">"</div>
+      <p class="frase-txt">El café no es solo una bebida. Es el pretexto perfecto para una buena conversación.</p>
+      <div class="frase-src">Club 2D · Viña del Mar</div>
+    </div>
+    <div class="frase rv d1">
+      <div class="frase-q">"</div>
+      <p class="frase-txt">Aquí el tiempo pasa diferente. Dibujado en las paredes, derramado en tu taza.</p>
+      <div class="frase-src">Desde San Martín 208</div>
+    </div>
+    <div class="frase rv d2">
+      <div class="frase-q">"</div>
+      <p class="frase-txt">Cada latte es una obra. Cada visita, un momento que se queda contigo.</p>
+      <div class="frase-src">Frente al Casino · Viña del Mar</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DELIVERY ════════════════════ -->
+<section class="delivery" id="delivery">
+  <div class="del-inner">
+    <div class="del-side">
+      <div class="del-label">Delivery</div>
+      <h2 class="del-title">El Club 2D<br>en tu <span class="ol">casa</span></h2>
+      <p class="del-desc">¿No puedes venir? Llevamos el universo 2D hasta tu puerta. Pide por tus apps favoritas y recibe nuestros lattes de color, burgers y postres donde estés.</p>
+      <div class="del-apps">
+        <a href="https://www.ubereats.com" target="_blank" class="del-app">
+          <span class="del-app-icon">🚗</span>
+          <div>
+            <div class="del-app-name">Uber Eats</div>
+            <div class="del-app-sub">Disponible ahora · Viña del Mar</div>
+          </div>
+          <span class="del-app-arrow">↗</span>
+        </a>
+        <a href="https://www.rappi.cl" target="_blank" class="del-app">
+          <span class="del-app-icon">🛵</span>
+          <div>
+            <div class="del-app-name">Rappi</div>
+            <div class="del-app-sub">Disponible ahora · Viña del Mar</div>
+          </div>
+          <span class="del-app-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="del-info">
+      <div>
+        <div class="del-label" style="color:rgba(244,240,232,.4);margin-bottom:1rem">Horarios de Atención</div>
+        <div class="del-hrs">
+          <div class="del-hr"><span>Lun – Jue</span><span>10:00 – 22:00</span></div>
+          <div class="del-hr"><span>Viernes</span><span>10:00 – 00:00</span></div>
+          <div class="del-hr"><span>Sábado</span><span>10:00 – 00:00</span></div>
+          <div class="del-hr"><span>Domingo</span><span>10:00 – 20:00</span></div>
+        </div>
+      </div>
+      <p class="del-note">El delivery está disponible durante todo nuestro horario de atención. Los tiempos de entrega dependen de la distancia y la disponibilidad de los repartidores en tu zona.</p>
+      <a href="https://wa.me/56930165545?text=Hola%20Club%202D%2C%20quisiera%20reservar%20una%20mesa" target="_blank" class="btn-out" style="border-color:rgba(244,240,232,.4);color:rgba(244,240,232,.7);text-align:center;display:block;transition:all .25s" onmouseover="this.style.borderColor='var(--paper)';this.style.color='var(--paper)'" onmouseout="this.style.borderColor='rgba(244,240,232,.4)';this.style.color='rgba(244,240,232,.7)'">Reservar por WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRABAJA ════════════════════ -->
+<section class="trabaja" id="trabaja">
+  <div class="s-lbl rv">Únete al Club</div>
+  <h2 class="sh rv d1">Trabaja <span class="ol">con Nosotros</span></h2>
+  <div class="trab-g" style="margin-top:2.5rem">
+    <div class="trab-txt">
+      <p class="rv d1">En Club 2D buscamos personas apasionadas por el café, la gastronomía y la experiencia de crear momentos únicos. Si te gustan los espacios creativos, el trabajo en equipo y quieres ser parte de algo diferente, este es tu lugar.</p>
+      <p class="rv d2">Somos un equipo joven, dinámico y comprometido con la calidad. Aquí no solo haces café — construyes experiencias que las personas recuerdan.</p>
+      <div class="trab-perks rv d3">
+        <div class="trab-perk">
+          <span class="trab-perk-ic">◈</span>
+          <div class="trab-perk-txt"><strong>Ambiente creativo</strong>Trabajar rodeado de arte e ilustración en blanco y negro, en un espacio único en Chile.</div>
+        </div>
+        <div class="trab-perk">
+          <span class="trab-perk-ic">◈</span>
+          <div class="trab-perk-txt"><strong>Capacitación constante</strong>Aprendemos juntos. Barismo, atención, técnicas de coctelería y más.</div>
+        </div>
+        <div class="trab-perk">
+          <span class="trab-perk-ic">◈</span>
+          <div class="trab-perk-txt"><strong>Equipo joven</strong>Un ambiente de trabajo positivo, colaborativo y con mucha energía.</div>
+        </div>
+        <div class="trab-perk">
+          <span class="trab-perk-ic">◈</span>
+          <div class="trab-perk-txt"><strong>Ubicación privilegiada</strong>Frente al Casino de Viña del Mar, en el corazón de la ciudad.</div>
+        </div>
+      </div>
+    </div>
+    <div class="trab-form">
+      <div class="trab-form-t">Postula Aquí</div>
+      <p class="trab-form-s">Completa el formulario y te contactamos en 48 horas.</p>
+      <form onsubmit="sfTrab(event)">
+        <div class="fg2">
+          <div class="fg"><label class="fl">Nombre</label><input type="text" class="fc" placeholder="Tu nombre completo" required></div>
+          <div class="fg"><label class="fl">Teléfono</label><input type="tel" class="fc" placeholder="+56 9 ..." required></div>
+        </div>
+        <div class="fg"><label class="fl">Email</label><input type="email" class="fc" placeholder="tucorreo@mail.com" required></div>
+        <div class="fg"><label class="fl">Área de interés</label>
+          <select class="fc fc-s">
+            <option value="">Seleccionar</option>
+            <option>Barismo & Café</option>
+            <option>Atención de Mesa</option>
+            <option>Cocina</option>
+            <option>Coctelería</option>
+            <option>Caja</option>
+            <option>Delivery</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">¿Por qué quieres trabajar en Club 2D?</label><textarea class="fc" placeholder="Cuéntanos algo de ti..."></textarea></div>
+        <button type="submit" class="btn-sub-ink" id="trabBtn">Enviar Postulación</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ UBICACIÓN ══════════════════ -->
+<section class="ubicacion" id="ubicacion">
+  <div class="s-lbl rv">Dónde Encontrarnos</div>
+  <h2 class="sh rv d1">Ubicación <span class="ol">& Horarios</span></h2>
+  <div class="ub-g" style="margin-top:2.5rem">
+    <div class="ub-info rv">
+      <div>
+        <div class="ub-logo">Club <span class="ub-logo-ol">2D</span></div>
+        <div class="ub-address" style="margin-top:1rem">
+          San Martín 208, Viña del Mar<br>
+          Esquina 3 Norte<br>
+          Frente al Casino de Viña del Mar
+        </div>
+      </div>
+      <div>
+        <div class="s-lbl" style="margin-bottom:1rem">Horarios</div>
+        <div class="ub-hrs">
+          <div class="ub-hr"><span>Lun – Jue</span><span>10:00 – 22:00</span></div>
+          <div class="ub-hr"><span>Viernes</span><span>10:00 – 00:00</span></div>
+          <div class="ub-hr"><span>Sábado</span><span>10:00 – 00:00</span></div>
+          <div class="ub-hr"><span>Domingo</span><span>10:00 – 20:00</span></div>
+        </div>
+      </div>
+      <div class="ub-contact">
+        <div class="ub-contact-item"><span>◈</span><span>+56 9 3016 5545</span></div>
+        <div class="ub-contact-item"><span>◈</span><span>Metro · Bus · Estacionamientos cercanos</span></div>
+        <div class="ub-contact-item"><span>◈</span><span>Pet Friendly · Opciones Veggie</span></div>
+      </div>
+    </div>
+    <div class="ub-map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3344.8!2d-71.5507!3d-33.0241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9689de!2sSan%20Mart%C3%ADn%20208%2C%20Vi%C3%B1a%20del%20Mar!5e0!3m2!1ses!2scl!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACTO ════════════════════ -->
+<section class="contacto" id="contacto">
+  <div class="s-lbl rv">Reservas & Contacto</div>
+  <h2 class="sh rv d1">Ven a vivir<br>el mundo <span class="ol">2D</span></h2>
+  <div class="con-g" style="margin-top:2.5rem">
+    <div class="con-l">
+      <p class="rv">Atendemos por orden de llegada. Para grupos, cumpleaños o fechas especiales, escríbenos con anticipación — respondemos en menos de 2 horas.</p>
+      <div class="con-rows rv d1">
+        <div class="con-row"><span class="con-row-ic">◈</span><div><span class="con-row-lb">Dirección</span><span class="con-row-vl">San Martín 208, Frente al Casino · Viña del Mar</span></div></div>
+        <div class="con-row"><span class="con-row-ic">◈</span><div><span class="con-row-lb">Teléfono & WhatsApp</span><span class="con-row-vl">+56 9 3016 5545</span></div></div>
+        <div class="con-row"><span class="con-row-ic">◈</span><div><span class="con-row-lb">Horario</span><span class="con-row-vl">Lun–Jue 10:00–22:00 · Vie–Sáb 10:00–00:00 · Dom 10:00–20:00</span></div></div>
+        <div class="con-row"><span class="con-row-ic">◈</span><div><span class="con-row-lb">Delivery</span><span class="con-row-vl">Uber Eats · Rappi</span></div></div>
+      </div>
+      <div class="con-socials rv d2">
+        <a href="https://www.instagram.com/club_2d/" target="_blank" class="sb">Instagram</a>
+        <a href="https://www.facebook.com/club.2d.chile/" target="_blank" class="sb">Facebook</a>
+        <a href="https://www.tiktok.com/@club2d" target="_blank" class="sb">TikTok</a>
+        <a href="https://wa.me/56930165545?text=Hola%20Club%202D%2C%20quisiera%20reservar%20una%20mesa" target="_blank" class="sb">WhatsApp</a>
+      </div>
+    </div>
+    <div class="con-r">
+      <div class="con-form-t">Reservar Mesa</div>
+      <p class="con-form-s">Completar y te confirmamos en menos de 2 horas.</p>
+      <form onsubmit="sfCon(event)">
+        <div class="fg2">
+          <div class="fg"><label class="fl">Nombre</label><input type="text" class="fc" placeholder="Tu nombre" required></div>
+          <div class="fg"><label class="fl">Teléfono</label><input type="tel" class="fc" placeholder="+56 9 ..." required></div>
+        </div>
+        <div class="fg2">
+          <div class="fg"><label class="fl">Fecha</label><input type="text" class="fc" placeholder="Ej: Viernes 25 ene"></div>
+          <div class="fg"><label class="fl">Personas</label>
+            <select class="fc fc-s"><option value="">Cantidad</option><option>1 – 2</option><option>3 – 4</option><option>5 – 8</option><option>9+ (grupo)</option></select>
+          </div>
+        </div>
+        <div class="fg"><label class="fl">Mensaje</label><textarea class="fc" placeholder="Cumpleaños, evento especial, petición..."></textarea></div>
+        <button type="submit" class="btn-sub-ink" id="conBtn">Enviar Reserva</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Club&nbsp;<span class="f-logo-ol">2D</span></div>
+  <ul class="f-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#carta">Carta</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#trabaja">Trabaja</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="f-copy">© 2025 Club 2D · San Martín 208 · Viña del Mar, Chile</div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),fol=document.getElementById('fol');
+let mx=0,my=0,fx=0,fy=0;
+if(window.innerWidth>768){
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+  (function l(){fx+=(mx-fx)*.1;fy+=(my-fy)*.1;fol.style.left=fx+'px';fol.style.top=fy+'px';requestAnimationFrame(l)})();
+}
+// Mobile menu
+document.getElementById('hm').onclick=()=>document.getElementById('mm').classList.add('on');
+document.getElementById('mmx').onclick=()=>document.getElementById('mm').classList.remove('on');
+function cm(){document.getElementById('mm').classList.remove('on')}
+// Nav
+let ly=0;const nb=document.getElementById('nb');
+nb.style.transition='opacity .35s';
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  nb.style.opacity=(y>80&&y>ly)?'0':'1';
+  nb.style.pointerEvents=(y>80&&y>ly)?'none':'auto';
+  ly=y;
+});
+// Tabs
+function tab(id,btn){
+  document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+  document.querySelectorAll('#'+id+' .rv').forEach(el=>{
+    el.classList.remove('on');
+    setTimeout(()=>el.classList.add('on'),60);
+  });
+}
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}});
+},{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+// Forms
+function sfTrab(e){
+  e.preventDefault();const b=document.getElementById('trabBtn');
+  b.textContent='Postulación enviada — te contactamos pronto';
+  b.style.background='rgba(17,17,17,.85)';
+  setTimeout(()=>{b.textContent='Enviar Postulación';b.style.background=''},5000);
+}
+function sfCon(e){
+  e.preventDefault();const b=document.getElementById('conBtn');
+  b.textContent='Reserva enviada — confirmamos pronto ✓';
+  b.style.background='rgba(17,17,17,.85)';
+  setTimeout(()=>{b.textContent='Enviar Reserva';b.style.background=''},5000);
+}
+</script>
+</body>
+</html>
